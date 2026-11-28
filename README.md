@@ -175,8 +175,10 @@ organisation of its own, beside haicc's own, `haiccing`.
   The install's fixtures are built from the sources, not from what is
   deployed at a moment: the schema registry holds every type their
   packages declare, the docs mrepo documents every package in them
-  ("Same applies to docs"). Not built
-  yet: both read the store today.
+  ("Same applies to docs"). Inside, the sources are the folders each
+  mrepo's packages manifest records (the boot writes them, every deploy
+  passes them on). Built: the registry reads them; not yet: the docs
+  mrepo, which reads the store.
 - **shortcut**: a node in `main` leading to another mrepo; `haicc` hops
   through it.
 - **link**: what an mrepo knows of another mrepo, in a layer of its own.
@@ -184,8 +186,9 @@ organisation of its own, beside haicc's own, `haiccing`.
   `links` layer (where it is, its package, its runtime), the managing
   mrepo's, in forward visibility only. In other layers than `main` too
   (the human, 2026-11-28: "we expanded the link concept to other layers
-  than just main"): the schema registry linked into every mrepo's
-  `avro` layer, for its own processing (`base-docs-vision`, "Type
+  than just main"): the schema registry linked into an mrepo's `avro`
+  layer by the package that defines it (today the working set's), none
+  in the registry's own, for its own processing (`base-docs-vision`, "Type
   system").
 - **registry**: the install's mrepos, the work folder's `mrepos/`, a
   folder each by its unique URI; for the install's system
