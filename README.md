@@ -122,8 +122,9 @@ organisation of its own, beside haicc's own, `haiccing`.
   a runtime executing the requests posted to its inbox.
 - **layer**: one branch of an mrepo, with a mode: `main` its data,
   `runtime`, `packages`, `protocols`, `links`, `info`,
-  the inbox, the outbox, the request layers; `avro`, its register of the
-  types it uses, a cache.
+  the `haicc` plane's inbox and outbox (`haicc/inbox`, `haicc/outbox`),
+  the request layers; `avro`, its register of the types it uses, a
+  cache.
 - **request**: a form, `{ protocol, action, uri, args }`, or a command
   as typed; executed, recorded, answered through the outbox.
 - **protocol**: what an mrepo offers, a set of actions; one package,
@@ -254,15 +255,26 @@ organisation of its own, beside haicc's own, `haiccing`.
   dropped into the peer's inbox folder.
 - **log**: a peer's completed requests, a record each, in a topic the
   peer alone writes; a swarm's are read together at its master.
-- **realm** (a request realm): a set of an mrepo's layers through which
-  requests of one kind arrive and are answered, with its own consumer:
-  an inbox and an outbox, topics. The mrepo's own (`inbox`,
-  `request/...`, `outbox`), consumed by its runtime, is the first; a
-  platform's traffic gets the platform's (`base-docs-vision`, "Request
-  realms"; only the first is built).
+- **plane** (what the vision first called a request realm; the word
+  since 2026-11-29): a set of an mrepo's layers under one prefix
+  through which requests of one kind arrive and are answered, its own
+  inbox and outbox, topics both, over the one processing core
+  (`request/pending/default`, `request/execute`, `request/done`). The
+  management plane, `haicc`, is the one built: `haicc/inbox`,
+  `haicc/outbox`; a platform's traffic gets the platform's
+  (`base-docs-vision`, "Request realms"). A record's topic is its
+  plane's position (`/haicc/inbox`, `/haicc/outbox`); a `reply` an
+  address, the asker's plane outbox by its URI (`/<uri>/haicc/outbox`),
+  a request waiting on its own branch (`/<uri>/execute/<key>`), the
+  runtime's type request to the schema registry (`/<uri>/avro`).
+  Beside the plane's topics, `/haicc/terminal` and `/haicc/pair` are
+  reply addresses of what is no mrepo (the terminal, a pair's outside):
+  `haicc` is reserved there. Routing by `reply` is not built: every
+  reply still goes to the answering mrepo's one outbox
+  (`base-docs-vision`, "Request realms").
 - **topic**: records in the order they arrived, each with its offset
   (the milliseconds when it arrived, its identity there); an mrepo's
-  `inbox`, `outbox` and `request/done` are topics.
+  `haicc/inbox`, `haicc/outbox` and `request/done` are topics.
 - **haici**: human ai continuous improvement, findings from the request
   log, fed back to the HDLC; its protocol records feedback on a command
   (`--flags feedback <text>`), the request log its store.
