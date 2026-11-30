@@ -11,6 +11,7 @@ docs mrepo: `haicc docs info/get <keywords>`.
 
 ## Links
 
+- [boot](boot/)
 - [test](test/)
 - [test-reports](test-reports/)
 - [modules](modules/)
@@ -24,7 +25,8 @@ docs mrepo: `haicc docs info/get <keywords>`.
   mrepo, put in place by the boot, which sorts the work folder first
   (`mrepos/`, the install's registry; `scripts/`). It deploys the others
   and takes commands at `.`: `haicc . <protocol>/<action>`.
-  The one mrepo with no service: nothing upstream manages it.
+  No service: nothing upstream manages it; the schema registry has none
+  either.
 - **The docs mrepo**, `local/docs`, a fixed name in the base family: one
   an install, always `docs`, so what reads it (the help viewer) finds it
   by its unique URI wherever it is deployed. Deployed in the boot mrepo (or by
@@ -180,6 +182,17 @@ organisation of its own, beside haicc's own, `haiccing`.
   mrepo's packages manifest records (the boot writes them, every deploy
   passes them on). Built: the registry reads them; not yet: the docs
   mrepo, which reads the store.
+- **fixture** (the human, 2026-11-25: "The schema registry, together
+  with the docs repository, can be considered fixtures of any
+  install"; 2026-11-27: "The schema registry is a fixture - fixed
+  position for everyone"; 2026-11-26: "I think it is worth to give the
+  registry a proper component. Then it is a full participant in the
+  ecosystem"): an
+  mrepo every install has, at a fixed position, the same for everyone;
+  a proper component, addressed, read, logged and tested as any
+  mrepo; built from the install's sources ("sources"). Built: the
+  schema registry, `local/avro-registry`, deployed by the boot mrepo's
+  `boot` hook; the others not yet (`boot`).
 - **shortcut**: a node in `main` leading to another mrepo; `haicc` hops
   through it.
 - **link**: what an mrepo knows of another mrepo, in a layer of its own.
@@ -274,8 +287,16 @@ organisation of its own, beside haicc's own, `haiccing`.
   reply still goes to the answering mrepo's one outbox
   (`base-docs-vision`, "Request realms").
 - **topic**: records in the order they arrived, each with its offset
-  (the milliseconds when it arrived, its identity there); an mrepo's
-  `haicc/inbox`, `haicc/outbox` and `request/done` are topics.
+  (the milliseconds when it arrived, its identity there), a file each
+  under it; a setting its topic's latest record. Declared by its
+  variant; a folder with none is a folder. An mrepo's `haicc/inbox`,
+  `haicc/outbox` and `request/done` are topics, and its runtime layer's
+  `runtime/identity` and `runtime/service-state`.
+- **variant**: what is at a position, named by its type's URI, in the
+  mrepo's `avro` layer (`avro/variants/<position>`): a topic's records'
+  type (`haiccing/base-package-runtime/request/record`), a folder's
+  files' (`runtime/hooks`, `hook/script`); for code that does not know
+  it (`base-docs-avro`, "Data shapes").
 - **haici**: human ai continuous improvement, findings from the request
   log, fed back to the HDLC; its protocol records feedback on a command
   (`--flags feedback <text>`), the request log its store.
