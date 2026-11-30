@@ -265,8 +265,9 @@ organisation of its own, beside haicc's own, `haiccing`.
   (`base-docs-vision`, "Request realms"). A record's topic is its
   plane's position (`/haicc/inbox`, `/haicc/outbox`); a `reply` an
   address, the asker's plane outbox by its URI (`/<uri>/haicc/outbox`),
-  a request waiting on its own branch (`/<uri>/execute/<key>`), the
-  runtime's type request to the schema registry (`/<uri>/avro`).
+  a job's (`/<uri>/execute/<key>`), the runtime's type request to the
+  schema registry (`/<uri>/avro`); never parsed for a parent, a
+  subrequest's parent its `parent`.
   Beside the plane's topics, `/haicc/terminal` and `/haicc/pair` are
   reply addresses of what is no mrepo (the terminal, a pair's outside):
   `haicc` is reserved there. Routing by `reply` is not built: every
