@@ -23,7 +23,8 @@ fact is its package's.
 - **The `boot` protocol**: deploy, teardown and redeploy of the mrepos
   linked in an mrepo, `haicc . boot/deploy <position> <package>`
   (`base-package-boot`; `mrepo-base-boot`).
-- **An mrepo's `boot` hook**: `runtime/hooks/boot.haicc`, run by its
+- **An mrepo's `boot` hook**: its hooks record's `boot` (laid from its
+  defining package's `mrepo/runtime/hooks/boot.haicc`), run by its
   runtime at every start, before anything is taken in
   (`base-docs-package`, `howto/hooks`; `base-docs-haicc`, "Terms",
   hook). The runtime's `booted({ repo })` waits for it
@@ -83,8 +84,8 @@ agreed, the page pointed to says so.
    full test (`base-docs-hdlc`, "Schema migration").
 3. **The data in motion layer**: the request layers, records around a
    request in topics, the platform implementation's bootstrapping;
-   `base` is to work at the records level (`base-docs-vision`,
-   "Mycelium").
+   `base` runs on data change records (`base-docs-avro`, "`base` runs on
+   data change records"; `base-docs-vision`, "Mycelium").
    - **The variants**: built, the request topics' and the runtime
      layer's, a variant naming what is at its position (`base-docs-avro`,
      "Data shapes"; `base-docs-package`, `mrepo/avro`).
@@ -187,9 +188,10 @@ human, 2026-11-26: "I like a proper boot up sequence").
   a runtime that ends otherwise: `base-docs-hdlc`, `known-issues`. A
   registry that stops answering later: its repair by a rebuild not
   built (`base-docs-vision`, "Solutions").
-- **A pair's boot**: `boot/deploy ... --flags container`, the
-  container's own haicc install booted in it; parked: not brought to
-  the request (`mrepo-base-boot`, `pair`).
+- **A pair's boot**: a deploy into a container, the container's own
+  haicc install booted in it; parked: its flag, `container`, and the
+  boot protocol's path to it come back with the container package
+  (`mrepo-base-boot`, `pair`).
 - **The boot hook's limits**: `base-docs-hdlc`, `known-issues`.
 
 ## Keeping it

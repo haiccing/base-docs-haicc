@@ -50,7 +50,8 @@ docs mrepo: `haicc docs info/get <keywords>`.
   <protocol>/<action>`: dispatched, resolved by `rns`, delivered to it
   directly. A peer can have a replica in a
   container, linked as `container`; or it runs in a container on its
-  own haicc install, a pair (`boot/deploy ... --flags container`).
+  own haicc install, a pair (its flag, `container`, comes back with the
+  container package).
 - **The workbench**, `local/workbench`: a solution, the development and
   testing environment, the local manager in the host's role. One
   command on a fresh install, `haicc . boot/deploy workbench
@@ -105,6 +106,18 @@ organisation of its own, beside haicc's own, `haiccing`.
 
 ## Terms
 
+- **package ring** (the human, 2026-11-30: "runtime ring (for runtime),
+  package ring in general"; "what the dependency list means is that it
+  needs those packages"; "that is the criterium: does the package being
+  in the list contribute something to the install that is needed - code
+  module dependencies are treated separately, this is about setup"): a
+  package and the packages in its list (`mrepo/packages/.layer.json`),
+  what is deployed and active when it defines an mrepo; not transitive.
+  A package is in a list when it contributes something to the install
+  that is needed (a protocol, a layer, a hook, a laid record); code
+  dependencies are the modules a package carries, not the list. The
+  **runtime ring**: the runtime package's (info, protocol, service,
+  the runtime), deployed by boot from outside it.
 - **Node and peer** (the human, 2026-11-28: "change to peers"): a
   node is a position in an mrepo's tree, a structure node with its
   document, its values the leaves (XPath's word); a swarm's member is a
@@ -196,8 +209,9 @@ organisation of its own, beside haicc's own, `haiccing`.
 - **shortcut**: a node in `main` leading to another mrepo; `haicc` hops
   through it.
 - **link**: what an mrepo knows of another mrepo, in a layer of its own.
-  Of one it deployed: its shortcut in `main` and its record in the
-  `links` layer (where it is, its package, its runtime), the managing
+  Of one it deployed: its shortcut in `main` and its entry in the
+  `links` layer's index (the topic `links`, its latest record), at its
+  mount point (where it is, its package, its runtime), the managing
   mrepo's, in forward visibility only. In other layers than `main` too
   (the human, 2026-11-28: "we expanded the link concept to other layers
   than just main"): the schema registry linked into an mrepo's `avro`
@@ -211,8 +225,10 @@ organisation of its own, beside haicc's own, `haiccing`.
 - **idempotent**: every action can be repeated; a repeat is allowed and
   may warn; what it does again is the action's own to say
   (`base-docs-hdlc`, "Every action is idempotent").
-- **hook**: what an mrepo runs on a status transition, a file a
-  transition of simple commands, its own lines: its runtime starting
+- **hook**: what an mrepo runs on a status transition, simple
+  commands, its own lines; in the package a file a transition
+  (`mrepo/runtime/hooks/<transition>.haicc`), in the mrepo one record
+  of the topic `runtime/hooks`, the document of its hooks by transition: its runtime starting
   (`boot`, the activations; the boot mrepo's also deploys the schema
   registry, a fixture, first; a line of it that fails stops the
   runtime, nothing taken in); `commission`, after its boot at every start
@@ -247,7 +263,8 @@ organisation of its own, beside haicc's own, `haiccing`.
   The host links it (`how: container`) and forwards every command for it
   to it; a platform command acting on it (the boot protocol's) goes to
   the container's platform, which executes it; the container's
-  lifecycle is the host's, through Docker.
+  lifecycle is the host's, through Docker. Not built now: its flag,
+  `container`, and its deploy come back with the container package.
 - **app platform**: an mrepo that deploys its components with the boot
   protocol and adds only what is its own; a component deployed in two
   parts, a plain mrepo first, the platform's side laid on it after.
@@ -290,13 +307,17 @@ organisation of its own, beside haicc's own, `haiccing`.
   (the milliseconds when it arrived, its identity there), a file each
   under it; a setting its topic's latest record. Declared by its
   variant; a folder with none is a folder. An mrepo's `haicc/inbox`,
-  `haicc/outbox` and `request/done` are topics, and its runtime layer's
-  `runtime/identity` and `runtime/service-state`.
+  `haicc/outbox` and `request/done` are topics, its runtime layer's
+  `runtime/identity`, `runtime/service-state` and `runtime/hooks`, and
+  the other layers' documents, now records of a topic each: `protocols`,
+  `packages/manifest`, `links`, `avro/types`, `avro/registry/link`.
 - **variant**: what is at a position, named by its type's URI, in the
   mrepo's `avro` layer (`avro/variants/<position>`): a topic's records'
-  type (`haiccing/base-package-runtime/request/record`), a folder's
-  files' (`runtime/hooks`, `hook/script`); for code that does not know
+  type (`haiccing/base-package-runtime/request/record`; `runtime/hooks`
+  a topic, `haiccing/base-package-runtime/hooks/record`), a folder's
+  files' where a folder has one; for code that does not know
   it (`base-docs-avro`, "Data shapes").
 - **haici**: human ai continuous improvement, findings from the request
   log, fed back to the HDLC; its protocol records feedback on a command
-  (`--flags feedback <text>`), the request log its store.
+  (`--flags feedback <text>`: the flag comes back with the haici
+  package), the request log its store.
