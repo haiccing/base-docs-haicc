@@ -121,8 +121,8 @@ organisation of its own, beside haicc's own, `haiccing`.
 - **Node and peer** (the human, 2026-11-28: "change to peers"): a
   node is a position in an mrepo's tree, a folder (kept by `.keep`
   where nothing else is there), its kind structure in the `avro` layer
-  (a variant, where it has one), its data its document (today: until
-  its data is records), its values the leaves (XPath's word); a swarm's member is a
+  (a variant, where it has one), its data its topic's records (added by
+  `crud`), its values the leaves (XPath's word); a swarm's member is a
   peer, an mrepo of its own; the word for it everywhere, the code and
   the package names too ("have an agent replace it across the board,
   parked included"). A swarm's members are of two kinds for the
@@ -163,7 +163,7 @@ organisation of its own, beside haicc's own, `haiccing`.
 - **position**: where a command stands; a URI names it.
 - **unique URI**: an mrepo's name across the install, a path: its
   namespace, then its name (`local/host`, `swarm-1/peer-1`,
-  `haiccing/base-package-crud/howto/query/boot`); its folder
+  `haiccing/base-package-crud/howto/notes/boot`); its folder
   `<work>/mrepos/<unique URI>/`, the install's registry. Never a prefix of another's: no mrepo's
   folder inside another's. Unique with respect to its install: what is
   in `local`, and a how-to's mrepos, only within it; a swarm's peer
