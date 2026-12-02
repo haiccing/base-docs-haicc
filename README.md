@@ -313,10 +313,13 @@ organisation of its own, beside haicc's own, `haiccing`.
   `packages/manifest`, `links`, `avro/types`, `avro/registry/link`.
 - **variant**: what is at a position, named by its type's URI, in the
   mrepo's `avro` layer (`avro/variants/<position>`): a topic's records'
-  type (`haiccing/base-package-runtime/request/record`; `runtime/hooks`
+  type (`haiccing/base-package-runtime/request/stream/record`, a
+  stream's record; `runtime/hooks`
   a topic, `haiccing/base-package-runtime/hooks/record`), a folder's
-  files' where a folder has one; for code that does not know
-  it (`base-docs-avro`, "Data shapes").
+  files' where a folder has one; for code that does not know it, and
+  what XPath recognises a topic by, so laid for every topic an action
+  reads (`base-docs-avro`, "Data shapes"; `base-docs-xpath`, "Where it
+  holds").
 - **haici**: human ai continuous improvement, findings from the request
   log, fed back to the HDLC; its protocol records feedback on a command
   (`--flags feedback <text>`: the flag comes back with the haici
