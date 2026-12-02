@@ -119,8 +119,10 @@ organisation of its own, beside haicc's own, `haiccing`.
   **runtime ring**: the runtime package's (info, protocol, service,
   the runtime), deployed by boot from outside it.
 - **Node and peer** (the human, 2026-11-28: "change to peers"): a
-  node is a position in an mrepo's tree, a structure node with its
-  document, its values the leaves (XPath's word); a swarm's member is a
+  node is a position in an mrepo's tree, a folder (kept by `.keep`
+  where nothing else is there), its kind structure in the `avro` layer
+  (a variant, where it has one), its data its document (today: until
+  its data is records), its values the leaves (XPath's word); a swarm's member is a
   peer, an mrepo of its own; the word for it everywhere, the code and
   the package names too ("have an agent replace it across the board,
   parked included"). A swarm's members are of two kinds for the
@@ -172,9 +174,17 @@ organisation of its own, beside haicc's own, `haiccing`.
   mrepo deploys; a node whose kind is a namespace's, the nearest above
   a position: `swarm` (its name the namespace's), `howtos` (the path
   below it the URI: a how-to's key, `<org>/<package>/howto/<name>`).
-- **kind**: what a node's document says it is, the type of its data
-  structure: `{"kind":"swarm"}`, `{"kind":"howtos"}`. What a position means, its documents
-  say, not a path; later a kind is a schema's name.
+- **kind**: what a node is, the type of its structure: the variant at
+  its position in the `avro` layer (built 2026-12-02, `main`'s; before,
+  a document's `{"kind":"swarm"}`, which parked code still writes).
+  What a position means, its structure says, not a path (the human,
+  2026-12-02: "yes, structure in avro; But not all nodes may need
+  structure information"): a kind is structure, the variant at the node's
+  position in the `avro` layer naming its type; a node without a kind
+  has none. The two kinds that make a namespace, by their types' URIs
+  (the human, 2026-12-02: "the URIs are ok, go ahead with them"): `haiccing/base-package-swarm/swarm`,
+  `haiccing/base-package-howto/howtos` (each declared when its package
+  is brought over).
 - **sources**: the folders an install deploys from, in order: what the
   platform, air-gapped, is given access to (the human, 2026-11-28: "the sources
   folder becomes 'what is available to the platform to use', otherwise
@@ -206,10 +216,12 @@ organisation of its own, beside haicc's own, `haiccing`.
   mrepo; built from the install's sources ("sources"). Built: the
   schema registry, `local/avro-registry`, deployed by the boot mrepo's
   `boot` hook; the others not yet (`boot`).
-- **shortcut**: a node in `main` leading to another mrepo; `haicc` hops
-  through it.
+- **shortcut**: a position in `main` leading to another mrepo, registered
+  as structure in the `avro` layer beside the variant naming `link`;
+  `haicc` hops through it.
 - **link**: what an mrepo knows of another mrepo, in a layer of its own.
-  Of one it deployed: its shortcut in `main` and its entry in the
+  Of one it deployed: its position in `main` (a folder, `.keep`), its variant and its shortcut
+  in the `avro` layer, and its entry in the
   `links` layer's index (the topic `links`, its latest record), at its
   mount point (where it is, its package, its runtime), the managing
   mrepo's, in forward visibility only. In other layers than `main` too
