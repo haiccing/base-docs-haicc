@@ -31,7 +31,7 @@ docs mrepo: `haicc docs info/get <keywords>`.
   an install, always `docs`, so what reads it (the help viewer) finds it
   by its unique URI wherever it is deployed. Deployed in the boot mrepo (or by
   the workbench, at `workbench/docs`), the install's documentation:
-  every package in its store, built at its `initialise`, split on
+  every package its sources offer, built at its `initialise`, split on
   package, read with `info` in a package's context.
 - **The host**, `local/host`: the mrepo a machine is managed with,
   service managed; applications, swarms and their peers are deployed in
@@ -48,10 +48,10 @@ docs mrepo: `haicc docs info/get <keywords>`.
   (`crud/read "done/*" --flags layer=request`). A peer
   reaches another by its unique URI, `haicc <swarm>/<name>
   <protocol>/<action>`: dispatched, resolved by `rns`, delivered to it
-  directly. A peer can have a replica in a
-  container, linked as `container`; or it runs in a container on its
-  own haicc install, a pair (its flag, `container`, comes back with the
-  container package).
+  directly. A member can be a pair: a node on the host and a node in a
+  container, their responsibilities divided (below, "pair"; the
+  container package). A swarm is deployed from a settings document, a
+  template for each kind of member (below, "swarm").
 - **The workbench**, `local/workbench`: a solution, the development and
   testing environment, the local manager in the host's role. One
   command on a fresh install, `haicc . boot/deploy workbench
@@ -61,12 +61,14 @@ docs mrepo: `haicc docs info/get <keywords>`.
   own, then brings it into service. Its `main` holds the `howtos`
   namespace, where how-tos are installed by their key.
 - **SPLectral**, `local/splectral`: an app platform beside the host. It
-  deploys its components with the boot protocol, installs their
-  SPLectral side (`splectral/install`) and serves them in a browser as
-  a site, a tab each, a component's section in its content area; its server is the data layer, running the commands a
-  component asks for as a terminal does. Its components are packages of
-  the `splectral` organisation: the help viewer, the first, and the log
-  viewer, a swarm's logs as its master holds them.
+  deploys its components with the boot protocol, each an ordinary
+  package (no second half, `base-package-splectral`),
+  and serves them in a browser as a site, a tab each, a component's
+  section in its content area; its server is the data layer, asking
+  the install as a terminal does. Its components are packages of the
+  `splectral` organisation: the help viewer and the log viewer, any
+  mrepo's request log (brought over in its stages: the platform first;
+  not built: the build parked after the dev tooling).
 
 ## Platforms
 
@@ -106,32 +108,27 @@ organisation of its own, beside haicc's own, `haiccing`.
 
 ## Terms
 
-- **package ring** (the human, 2026-11-30: "runtime ring (for runtime),
-  package ring in general"; "what the dependency list means is that it
-  needs those packages"; "that is the criterium: does the package being
-  in the list contribute something to the install that is needed - code
-  module dependencies are treated separately, this is about setup"): a
+- **package ring**: a
   package and the packages in its list (`mrepo/packages/.layer.json`),
   what is deployed and active when it defines an mrepo; not transitive.
   A package is in a list when it contributes something to the install
-  that is needed (a protocol, a layer, a hook, a laid record); code
+  that is needed (a protocol, a layer, a hook, a laid record); the list
+  is about setup; code
   dependencies are the modules a package carries, not the list. The
-  **runtime ring**: the runtime package's (info, protocol, service,
-  the runtime), deployed by boot from outside it.
-- **Node and peer** (the human, 2026-11-28: "change to peers"): a
+  **runtime ring**: the runtime package's (info, help, haici, protocol,
+  service, the runtime), deployed by boot from outside it; help where
+  `info` is, in every defining package's list for now, a group package
+  later; haici beside help, a package of its own (built).
+- **Node and peer**: a
   node is a position in an mrepo's tree, a folder (kept by `.keep`
   where nothing else is there), its kind structure in the `avro` layer
   (a variant, where it has one), its data its topic's records (added by
   `crud`), its values the leaves (XPath's word); a swarm's member is a
   peer, an mrepo of its own; the word for it everywhere, the code and
-  the package names too ("have an agent replace it across the board,
-  parked included"). A swarm's members are of two kinds for the
-  moment, peer and master (the human, 2026-11-28: "peer and master as
-  the two swarm member type names for the moment"); an example child
+  the package names too, parked included. A swarm's members are of two
+  kinds for the moment, peer and master; an example child
   mrepo is named the same way, `peer-1`.
-- **Names, two forms** (the human, 2026-11-27: "Natural language
-  versions: HAICC, SPLectral, SPLectrum. System URI versions all
-  lowercase (commands included)"): in prose HAICC, SPLectral,
+- **Names, two forms**: in prose HAICC, SPLectral,
   SPLectrum; as a URI, a command, a package or organisation name,
   lowercase (`haicc`, `splectral`, `haicc . boot/deploy`).
 
@@ -145,7 +142,8 @@ organisation of its own, beside haicc's own, `haiccing`.
 - **request**: a form, `{ protocol, action, uri, args }`, or a command
   as typed; executed, recorded, answered through the outbox.
 - **protocol**: what an mrepo offers, a set of actions; one package,
-  one protocol; offered once it is active.
+  one protocol; every protocol loaded offered, no gate of activation
+  (`base-docs-package`, `mrepo/protocols`, "Gate").
 - **package**: the unit of delivery, a bundle run with Bare; it carries
   its own copies of what it needs.
 - **component**: a package that is a list of packages deployed together,
@@ -175,44 +173,40 @@ organisation of its own, beside haicc's own, `haiccing`.
   a position: `swarm` (its name the namespace's), `howtos` (the path
   below it the URI: a how-to's key, `<org>/<package>/howto/<name>`).
 - **kind**: what a node is, the type of its structure: the variant at
-  its position in the `avro` layer (built 2026-12-02, `main`'s; before,
-  a document's `{"kind":"swarm"}`, which parked code still writes).
-  What a position means, its structure says, not a path (the human,
-  2026-12-02: "yes, structure in avro; But not all nodes may need
-  structure information"): a kind is structure, the variant at the node's
+  its position in the `avro` layer (built, `main`'s; parked code still
+  writes a document's `{"kind":"swarm"}`).
+  What a position means, its structure says, not a path: a kind is
+  structure, the variant at the node's
   position in the `avro` layer naming its type; a node without a kind
-  has none. The two kinds that make a namespace, by their types' URIs
-  (the human, 2026-12-02: "the URIs are ok, go ahead with them"): `haiccing/base-package-swarm/swarm`,
+  has none. The two kinds that make a namespace, by their types' URIs:
+  `haiccing/base-package-swarm/swarm`,
   `haiccing/base-package-howto/howtos` (each declared when its package
-  is brought over).
+  is brought over; the howtos type with the runner's stage 2, when a
+  howtos node is laid).
 - **sources**: the folders an install deploys from, in order: what the
-  platform, air-gapped, is given access to (the human, 2026-11-28: "the sources
-  folder becomes 'what is available to the platform to use', otherwise
-  there would be no visibility on the potential capabilities of the
-  platform"). Nothing is installed from the internet directly; a
-  download only fills a sources folder. Two kinds at the machine level
-  (the human, 2026-11-28: "separate the two kinds: external sources for
-  the 'boundary processes' and internal sources for the install"): the
-  internal sources, the folders the install reads (`sources.list`,
+  platform, air-gapped, is given access to; otherwise there would be no
+  visibility on the potential capabilities of the platform. Nothing is
+  installed from the internet directly; a
+  download only fills a sources folder. Two kinds at the machine level:
+  the internal sources, the folders the install reads (`sources.list`,
   `folder:<path>`); the external sources, the boundary's
   (`external.list`, `github:<org>`), never read inside: as built, a
   record of where each download came from; nothing reads it to act on
   it yet (the download's safeguards will).
   The install's fixtures are built from the sources, not from what is
   deployed at a moment: the schema registry holds every type their
-  packages declare, the docs mrepo documents every package in them
-  ("Same applies to docs"). Inside, the sources are the folders each
+  packages declare, the docs mrepo documents every package in them.
+  Inside, the sources are the folders each
   mrepo's packages manifest records (the boot writes them, every deploy
-  passes them on). Built: the registry reads them; not yet: the docs
-  mrepo, which reads the store.
-- **fixture** (the human, 2026-11-25: "The schema registry, together
-  with the docs repository, can be considered fixtures of any
-  install"; 2026-11-27: "The schema registry is a fixture - fixed
-  position for everyone"; 2026-11-26: "I think it is worth to give the
-  registry a proper component. Then it is a full participant in the
-  ecosystem"): an
+  passes them on). Built: the registry reads them, and the docs mrepo
+  (`mrepo-base-request`'s `sourcesOf` and `available`, read
+  by `info/extract`); the how-to runner finds a how-to's script there
+  (`howto`).
+- **fixture**: an
   mrepo every install has, at a fixed position, the same for everyone;
-  a proper component, addressed, read, logged and tested as any
+  the schema registry and the docs mrepo are fixtures; a proper
+  component, a full participant in the ecosystem, addressed, read,
+  logged and tested as any
   mrepo; built from the install's sources ("sources"). Built: the
   schema registry, `local/avro-registry`, deployed by the boot mrepo's
   `boot` hook; the others not yet (`boot`).
@@ -224,9 +218,8 @@ organisation of its own, beside haicc's own, `haiccing`.
   in the `avro` layer, and its entry in the
   `links` layer's index (the topic `links`, its latest record), at its
   mount point (where it is, its package, its runtime), the managing
-  mrepo's, in forward visibility only. In other layers than `main` too
-  (the human, 2026-11-28: "we expanded the link concept to other layers
-  than just main"): the schema registry linked into an mrepo's `avro`
+  mrepo's, in forward visibility only. In other layers than `main` too:
+  the schema registry linked into an mrepo's `avro`
   layer by the package that defines it (today the working set's), none
   in the registry's own, for its own processing (`base-docs-vision`, "Type
   system").
@@ -263,26 +256,29 @@ organisation of its own, beside haicc's own, `haiccing`.
   haicc/file <URI> <org>/<package>/<name>`).
 - **continuation**: a script a command answers with, to go on with,
   run in the context of the command it continues.
-- **docs mrepo**: the install's documentation, every package's pages in
-  its store, split on package, read with `info/get`; any other mrepo
+- **docs mrepo**: the install's documentation, every package's pages its
+  sources offer, split on package, read with `info/get`; any other mrepo
   answers about itself.
 - **context**: the package a keyword is read in, its name in front
   (`info/get haiccing/base-package-boot/deploy`); a package's keywords
   are its own. A short keyword: the mrepo's own package's, else a choice
   of the packages that have it. Never kept between requests.
 - **HDLC**: the haicc delivery lifecycle, how work is done.
-- **pair**: a peer run in a Docker container on its own haicc install.
-  The host links it (`how: container`) and forwards every command for it
-  to it; a platform command acting on it (the boot protocol's) goes to
-  the container's platform, which executes it; the container's
-  lifecycle is the host's, through Docker. Not built now: its flag,
-  `container`, and its deploy come back with the container package.
+- **pair**: a node on the host and a node in a Docker
+  container, one member, its responsibilities divided between the two;
+  not a second install, a clone of the host's. The container package's
+  mechanism, deployed at any position, knowing nothing of swarms; not a
+  flag on `boot/deploy`, which is not what a flag is for.
+  The division itself is being designed (`base-package-container`).
 - **app platform**: an mrepo that deploys its components with the boot
-  protocol and adds only what is its own; a component deployed in two
-  parts, a plain mrepo first, the platform's side laid on it after.
-  SPLectral is one.
-- **swarm**: haicc's peer management on a host: a swarm, its master and
-  its peers made, each peer registered; not a protocol the peers run.
+  protocol and adds only what is its own; a component an ordinary
+  package, deployed from its list, its traffic on a plane its package
+  defines. SPLectral is one.
+- **swarm**: a thing, a concept with its actions: haicc's peer
+  management on a host, the swarm protocol; not a
+  protocol the peers run. Deployed from a settings document, a template
+  for each kind of member: master, host peer, host-container pair, ...;
+  the swarm protocol would deal with all that. Not built in this form.
 - **master**: a swarm's first peer: it keeps the swarm's lookup db; one a
   swarm.
 - **lookup db**: a swarm's registry, common to its peers: each peer's
@@ -297,22 +293,27 @@ organisation of its own, beside haicc's own, `haiccing`.
   dropped into the peer's inbox folder.
 - **log**: a peer's completed requests, a record each, in a topic the
   peer alone writes; a swarm's are read together at its master.
-- **plane** (what the vision first called a request realm; the word
-  since 2026-11-29): a set of an mrepo's layers under one prefix
+- **plane** (the vision's request realm): a set of an mrepo's layers under one prefix
   through which requests of one kind arrive and are answered, its own
   inbox and outbox, topics both, over the one processing core
   (`request/pending/default`, `request/execute`, `request/done`). The
   management plane, `haicc`, is the one built: `haicc/inbox`,
   `haicc/outbox`; a platform's traffic gets the platform's
-  (`base-docs-vision`, "Request realms"). A record's topic is its
+  (`base-docs-vision`, "Request realms"). A plane beside `haicc` is
+  defined by a package, as a layer is: the runtime knows planes in
+  general, an mrepo has those its packages define; such a plane is an
+  external API, behind the service's door (`base-package-service`; the
+  first, SPLectral's). A record's topic is its
   plane's position (`/haicc/inbox`, `/haicc/outbox`); a `reply` an
   address, the asker's plane outbox by its URI (`/<uri>/haicc/outbox`),
   a job's (`/<uri>/execute/<key>`), the runtime's type request to the
   schema registry (`/<uri>/avro`); never parsed for a parent, a
   subrequest's parent its `parent`.
   Beside the plane's topics, `/haicc/terminal` and `/haicc/pair` are
-  reply addresses of what is no mrepo (the terminal, a pair's outside):
-  `haicc` is reserved there. Routing by `reply` is not built: every
+  reply addresses of what is no mrepo (the terminal, a program beside an
+  mrepo asking as the terminal does, SPLectral's server, decided, not
+  built; a pair's outside): `haicc` is reserved there.
+  Such a program's `from` is its mrepo's unique URI (`local/splectral`). Routing by `reply` is not built: every
   reply still goes to the answering mrepo's one outbox
   (`base-docs-vision`, "Request realms").
 - **topic**: records in the order they arrived, each with its offset
@@ -334,5 +335,5 @@ organisation of its own, beside haicc's own, `haiccing`.
   holds").
 - **haici**: human ai continuous improvement, findings from the request
   log, fed back to the HDLC; its protocol records feedback on a command
-  (`--flags feedback <text>`: the flag comes back with the haici
-  package), the request log its store.
+  (`--flags feedback <text>`, or `haici/feedback` asked directly),
+  the request log its store, read back with `haici/read`.
