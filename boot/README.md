@@ -2,10 +2,9 @@
 
 Boot at build time and at runtime: the senses of the word, the implementation route and the change sequence.
 
-Boot has two sides (the human, 2026-11-30: "we need structured boot
-documentation: there is boot at build time and at runtime. The first
-gives an implementation route, the second a change sequence of running
-code that evolves to the proper platform runtime setup"). This page
+Boot has two sides: at build time, an implementation route; at
+runtime, a change sequence of running code that evolves to the proper
+platform runtime setup. This page
 owns only the order, the relations, each part's status, the senses of
 the word, why each is so now and how it may evolve; every other
 fact is its package's.
@@ -36,8 +35,9 @@ fact is its package's.
 - **Booted, in full**: every fixture's operational test passed; not
   built (Runtime, step 8).
 - **The warm boot**: `base-package-warm-boot`, the `warm-boot` protocol
-  in the boot mrepo: the install's mrepos read from their folders,
-  schema-less.
+  in the boot mrepo: the install's mrepos read from their folders, a
+  protocol of the boot mrepo's runtime, needing no registry (Build
+  time, 1).
 - **Cold initial and cold deployed**: the two modes of a boot, an
   install's first from the sources, or one an installing manager
   triggers; today's boot is the initial in effect, the deployed not
@@ -47,35 +47,36 @@ fact is its package's.
 
 ## Build time
 
-The implementation route (the human, 2026-11-30: "it gives context why
-certain implementation decisions are made at this point in time, and
-how they will probably evolve. The evolution may or may not yet be on
-the roadmap / vision"): the stages the platform is built in, each on
+The implementation route: the stages the platform is built in, each on
 the one before. What is
-expected is how it will probably go, not a commitment; where it is
+expected is how it will probably go, not a commitment, and may or may
+not yet be on the roadmap or the vision; where it is
 agreed, the page pointed to says so.
 
-1. **The schema-less boot**: the boot program and the warm boot.
-   **Successive implementations** (the human, 2026-11-30: "Boot uses
-   successive implementations, including of runtime that are not
-   operational on the platform when deployed fully and running"): each
-   boot step carries its own copy of the code it uses, the runtime's
-   among it, self-contained, as the platform works when deployed; a
-   step's copy is its own version, not necessarily the one the platform
-   runs. Fully deployed, every mrepo runs its own instance of the same
-   runtime code; the boot steps do not. Built: the program makes no
-   request and follows none, on its own copies (`base-component-boot`,
-   "Design"); the warm boot is schema-less but runs as a request in the
-   boot mrepo. Why now: a repository has to be in place before anything
-   can run a request or resolve a type, and code with no schema is not
-   touched by the migration. Expected: the warm boot the folder mode
+1. **The boot's code generations**: successive implementations, the
+   runtime's included, each executing independently, from simple to
+   fully featured, not the code operational on the platform once it
+   is deployed fully and running; each generation is simple, with just enough to start the
+   next, and carries its own copy of the code it uses, its own version,
+   not necessarily the one the platform runs. Built: the boot program,
+   on its own copies, makes no request and follows none; it puts the
+   boot mrepo in place and starts its runtime (`base-component-boot`,
+   "Design"). The boot mrepo's runtime takes over: it deploys the
+   schema registry, a fixture, and activates the warm boot (a protocol
+   reading the install's mrepos from their folders, needing no
+   registry: the mrepo registry's folder form, which its component is
+   expected to start from); from there, the platform's runtime, every mrepo its own instance, typed from its
+   first record. Why now: a repository has
+   to be in place before anything can run a request or resolve a type.
+   Expected: the warm boot the folder mode
    under the mrepo registry (`base-docs-vision`, "Solutions", folder
    first); a check of the sources before the boot (`base-docs-hdlc`,
    "Principles", air-gapped).
 2. **The working set, a package at a time**: the packages brought to
    the request's structure and to schemas, in place, names kept.
    In part: the boot mrepo's packages, the schema registry's,
-   `service` and the `haicc` app; the rest parked at their last
+   `service`, `crud`, the docs mrepo's component and the `haicc` app;
+   the rest parked at their last
    release. Why now: a package is self-contained and released on its
    own, so the test surface stays what changed, and migrated code
    never calls a package not yet migrated (`base-docs-hdlc`, "Schema
@@ -118,17 +119,14 @@ agreed, the page pointed to says so.
    (`base-docs-haicc`, "Terms", sources); every mrepo on the
    `filesystem` storage (`base-docs-package`, `mrepo`, "Modes and
    storage"). Why now: only what is a showstopper is done now; the
-   mrepo setup is covered fully once the workbench has an MVP (the
-   human, 2026-11-30: "The details of the mrepo setup I prefer to cover
-   fully when an MVP for the workbench is in place, i.e. we only do
-   showstoppers now"). Expected: `main` on a Corestore, the other
+   mrepo setup is covered fully once the workbench has an MVP.
+   Expected: `main` on a Corestore, the other
    layers on disk (`base-docs-vision`, "Storage").
 
 ## Runtime
 
 The change sequence, what runs, a step at a time, from the machine to
-a solution's install, each step on what the one before brought up (the
-human, 2026-11-26: "I like a proper boot up sequence").
+a solution's install, each step on what the one before brought up.
 
 1. **Before the boot program**: `haicc-install.sh` and the `haicc` sh
    scripts on the machine; the sources linked or downloaded, Bare put
@@ -164,10 +162,11 @@ human, 2026-11-26: "I like a proper boot up sequence").
    the boot program, kept by deploy and teardown, read by
    `haicc/mrepos` and `warm-boot/mrepos`; the component on it not built
    (`base-docs-vision`, "Solutions", folder first).
-7. **The docs**: in part: `base-component-docs` deployed by a command
-   or by the workbench's commission, not by the boot, not yet a
-   fixture; parked (`base-component-boot`, `howto/docs`;
-   `base-docs-haicc`, "Levels").
+7. **The docs**: in part: `base-component-docs` deployed by a command,
+   not by the boot, not yet a fixture (`base-component-boot`,
+   `howto/docs`; `base-docs-haicc`, "Levels"). Built: the usual
+   packages and its own, the runtime ring and the component; what it documents, what the sources offer
+   (`base-component-docs`, "Decided"); the fixture a step of its own.
 8. **Booted, in full**: not built: every fixture's operational test
    passed (`base-docs-vision`, "Solutions"). Today "Booted:" is step 5
    done.
@@ -179,8 +178,7 @@ human, 2026-11-26: "I like a proper boot up sequence").
 - **Booting again**: the boot program run again keeps what is built and
   a runtime running (`base-component-boot`, `mrepo`). A fixture whose
   runtime is not running, after the machine restarts, is not started
-  again: the workbench solution's (the human, 2026-11-30: "not in scope
-  now, will be addressed in the workbench solution").
+  again: the workbench solution's, not yet in scope.
 - **Teardown**: `base-app-haicc`; `base-package-boot`. No upgrade in
   place (`base-docs-hdlc`, "Products").
 - **Failure**: a boot hook line that fails stops the runtime and the
