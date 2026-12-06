@@ -16,6 +16,11 @@ fact is its package's.
   and starts its runtime; run by `haicc boot/deploy`, the machine
   level, not the boot protocol (`base-component-boot`, "Steps";
   `base-app-haicc`).
+- **The minimal boot**: `base-boot-boot`, a program that deploys a
+  package given as a named OS, `boot/<name>`, the package unpacking
+  itself there; nothing of the platform in its program. Not yet in the
+  runtime sequence: the app's `haicc boot/deploy` runs
+  `base-component-boot`.
 - **The boot mrepo**: `local/boot`, the root of an install, put in place
   by the boot program, not service managed (`base-component-boot`, "The
   boot mrepo"; `base-docs-haicc`, "Levels").
@@ -77,8 +82,8 @@ agreed, the page pointed to says so.
    In part: the boot mrepo's packages, the schema registry's,
    `service`, `crud`, the docs mrepo's component and the `haicc` app;
    the rest parked at their last
-   release. Why now: a package is self-contained and released on its
-   own, so the test surface stays what changed, and migrated code
+   release. Why now: a package is deployed on its own, so the test
+   surface stays what changed, and migrated code
    never calls a package not yet migrated (`base-docs-hdlc`, "Schema
    migration"). Expected: the parked packages brought over one by
    one, each end-to-end script back as its packages are, then the

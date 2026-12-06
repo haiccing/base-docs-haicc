@@ -144,8 +144,7 @@ organisation of its own, beside haicc's own, `haiccing`.
 - **protocol**: what an mrepo offers, a set of actions; one package,
   one protocol; every protocol loaded offered, no gate of activation
   (`base-docs-package`, `mrepo/protocols`, "Gate").
-- **package**: the unit of delivery, a bundle run with Bare; it carries
-  its own copies of what it needs.
+- **package**: the unit of delivery, a bundle run with Bare.
 - **component**: a package that is a list of packages deployed together,
   standalone, as an mrepo of its own; a protocol of its own allowed.
 - **solution**: a package that is the mrepos an install is made of: its
