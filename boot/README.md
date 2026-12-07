@@ -18,9 +18,12 @@ fact is its package's.
   `base-app-haicc`).
 - **The minimal boot**: `base-boot-boot`, a program that deploys a
   package given as a named OS, `boot/<name>`, the package unpacking
-  itself there; nothing of the platform in its program. Not yet in the
-  runtime sequence: the app's `haicc boot/deploy` runs
-  `base-component-boot`.
+  itself there through its `/deploy` entry (its `deploy.js`), then
+  links to it from its own folder, `boot/boot`; nothing of the platform
+  in its program. Beside the runtime sequence, not yet in it: the app's
+  `haicc boot/deploy` runs `base-component-boot`. The first package it
+  deploys, `base-runtime-minimal`, unpacks itself and starts its runtime
+  last (Runtime, "The minimal boot's path").
 - **The boot mrepo**: `local/boot`, the root of an install, put in place
   by the boot program, not service managed (`base-component-boot`, "The
   boot mrepo"; `base-docs-haicc`, "Levels").
@@ -180,6 +183,18 @@ a solution's install, each step on what the one before brought up.
    "Levels"), parked; `base-solution-boot`, the fixtures wrapped, not
    built (`base-docs-vision`, "Solutions").
 
+- **The minimal boot's path**, beside the sequence: `base-boot-boot` on
+  Bare, run and ended, places a package at `boot/<name>` and invokes its
+  `/deploy`; the package unpacks itself (`base-package-unpack`): the
+  runtime plane, its list placed, its layers, the folders committed;
+  then its runtime started last, `base-runtime-minimal`, detached, ready
+  once its `runtime/start` record is committed; no boot hook, no
+  commission. Every step a record in the runtime plane's done. Deployed
+  again: its runtime running, nothing done; not running (the machine
+  restarted), every step again and its runtime started. Relies
+  on: Bare, `<work>/sources/`. Hands on: a deployment and its runtime,
+  taking no requests yet. Built (`base-boot-boot`;
+  `base-runtime-minimal`).
 - **Booting again**: the boot program run again keeps what is built and
   a runtime running (`base-component-boot`, `mrepo`). A fixture whose
   runtime is not running, after the machine restarts, is not started

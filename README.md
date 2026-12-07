@@ -108,17 +108,20 @@ organisation of its own, beside haicc's own, `haiccing`.
 
 ## Terms
 
-- **package ring**: a
+- **minimal install**: a
   package and the packages in its list (`mrepo/packages/.layer.json`),
   what is deployed and active when it defines an mrepo; not transitive.
   A package is in a list when it contributes something to the install
   that is needed (a protocol, a layer, a hook, a laid record); the list
   is about setup; code
   dependencies are the modules a package carries, not the list. The
-  **runtime ring**: the runtime package's (info, help, haici, protocol,
-  service, the runtime), deployed by boot from outside it; help where
-  `info` is, in every defining package's list for now, a group package
-  later; haici beside help, a package of its own (built).
+  **runtime ring**: the runtime package's minimal install (info, help,
+  haici, protocol, service, the runtime), deployed by boot from outside
+  it; help where `info` is, in every defining package's list; haici
+  beside help, a package of its own.
+- **affected packages**: the packages a change touches, listed and
+  ordered: each developed and signed off in turn (`base-docs-hdlc`,
+  "Validation").
 - **Node and peer**: a
   node is a position in an mrepo's tree, a folder (kept by `.keep`
   where nothing else is there), its kind structure in the `avro` layer
